@@ -1,0 +1,33 @@
+<div class="auth-container">
+    <h2>Register</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="field">
+            <label>Username</label>
+            <input formControlName="username" type="text" autocomplete="username" />
+            <span class="error" *ngIf="f['username'].touched && f['username'].invalid">Username is required</span>
+        </div>
+
+        <div class="field">
+            <label>Password</label>
+            <input formControlName="password" type="password" autocomplete="new-password" />
+            <span class="error" *ngIf="f['password'].touched && f['password'].invalid">Min 6 characters</span>
+        </div>
+
+        <div class="field">
+            <label>Confirm password</label>
+            <input formControlName="confirmPassword" type="password" autocomplete="new-password" />
+            <span class="error" *ngIf="form.errors?.['mismatch'] && f['confirmPassword'].touched">
+                Passwords do not match
+            </span>
+        </div>
+
+        <div class="server-error" *ngIf="error">{{ error }}</div>
+
+        <button type="submit" [disabled]="form.invalid || loading">
+            {{ loading ? 'Creating account...' : 'Register' }}
+        </button>
+    </form>
+
+    <p>Already have an account? <a routerLink="/auth/login">Login</a></p>
+</div>
