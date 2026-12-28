@@ -1,0 +1,15 @@
+<div class="events-container">
+    <h2>Events</h2>
+
+    <div *ngIf="loading">Loading...</div>
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <div class="event-card" *ngFor="let ev of events">
+        <h3>{{ ev.name }}</h3>
+        <p>{{ ev.venue }} — {{ ev.eventDate | date:'medium' }}</p>
+        <p>{{ ev.seatCount }} seats</p>
+        <a [routerLink]="['/events', ev.id, 'seats']">View seats →</a>
+    </div>
+
+    <p *ngIf="!loading && events.length === 0">No events yet.</p>
+</div>

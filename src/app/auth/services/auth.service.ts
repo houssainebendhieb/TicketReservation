@@ -22,7 +22,11 @@ export class AuthService {
   login(req: LoginRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}/login`, req, { withCredentials: true })
-      .pipe(tap(res => this.setToken(res.accessToken)));
+      .pipe(
+          
+        tap(res => this.setToken(res.accessToken))
+    
+    );
   }
 
   /** POST /api/auth/register — creates a User (role "User") */
@@ -54,4 +58,21 @@ export class AuthService {
     localStorage.setItem(this.TOKEN_KEY, token);
     this._isLoggedIn$.next(true);
   }
+  // add to auth.service.ts
+getRole(): string | null {
+  const token = this.getToken();
+  if (!token) return null;
+  try {
+    const payload = JSON.parse(atob(token.split('.')[1]));
+    // ASP.NET Core emits role claim as:
+    // "http://schemas.microsoft.com/ws/2008/06/identity/claims/role"
+    return payload['http://schemas.microsoft.com/ws/2008/06/identity/claims/role'] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+isAdmin(): boolean {
+  return this.getRole() === 'Admin';
+}
 }

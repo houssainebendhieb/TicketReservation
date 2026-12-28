@@ -33,11 +33,12 @@ export class LoginComponent {
     this.error = '';
 
     this.auth.login(this.form.value).subscribe({
-      next: () => {
-        this.loading = false;
-        this.router.navigate(['/events']);
-      },
+    next: () => {
+  this.loading = false;
+  this.router.navigate([this.auth.isAdmin() ? '/events/admin' : '/events/list']);
+},
       error: err => {
+        console.log(err);
         this.loading = false;
         this.error = err.status === 401
           ? 'Invalid username or password'

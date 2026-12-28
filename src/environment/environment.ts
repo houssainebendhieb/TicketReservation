@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://localhost:7001'   // ← your backend URL from launchSettings
+  apiUrl: 'http://localhost:5271'   // ← your backend URL from launchSettings
 };

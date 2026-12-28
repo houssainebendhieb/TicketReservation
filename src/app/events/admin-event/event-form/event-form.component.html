@@ -1,0 +1,28 @@
+<div class="form-container">
+    <h2>Create Event</h2>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="field">
+            <label>Name</label>
+            <input formControlName="name" type="text" />
+        </div>
+        <div class="field">
+            <label>Venue</label>
+            <input formControlName="venue" type="text" />
+        </div>
+        <div class="field">
+            <label>Event date</label>
+            <input formControlName="eventDate" type="datetime-local" />
+        </div>
+        <div class="field">
+            <label>Number of seats</label>
+            <input formControlName="seatCount" type="number" min="1" />
+        </div>
+
+        <div class="error" *ngIf="error">{{ error }}</div>
+
+        <button type="submit" [disabled]="form.invalid || loading">
+            {{ loading ? 'Creating...' : 'Create Event' }}
+        </button>
+        <a routerLink="/events/admin">Cancel</a>
+    </form>
+</div>

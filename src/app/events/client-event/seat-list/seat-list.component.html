@@ -1,0 +1,22 @@
+<div class="seats-container">
+    <h2>Seats</h2>
+
+    <div *ngIf="loading">Loading...</div>
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <div class="seat-grid">
+        <button *ngFor="let seat of seats" class="seat" [ngClass]="{
+        'available': seat.status === 'Available',
+        'held': seat.status === 'Held',
+        'booked': seat.status === 'Booked'
+      }" [disabled]="seat.status !== 'Available'" (click)="book(seat)">
+            {{ seat.seatNumber }}
+            <small>{{ seat.status }}</small>
+        </button>
+    </div>
+
+    <div class="success" *ngIf="bookingMessage">{{ bookingMessage }}</div>
+    <div class="error" *ngIf="bookingError">{{ bookingError }}</div>
+
+    <a routerLink="/events/list">← Back to events</a>
+</div>
