@@ -1,0 +1,29 @@
+<table class="bookings-table" *ngIf="!loading && !error">
+    <thead>
+        <tr>
+            <th>Seat</th>
+            <th>User</th>
+            <th>Status</th>
+            <th>Booked at</th>
+            <th>Expires at</th>
+            <th></th> <!-- actions column -->
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let b of bookings">
+            <td><strong>{{ b.seatNumber }}</strong></td>
+            <td>{{ b.userId }}</td>
+            <td><span class="badge" [ngClass]="b.status.toLowerCase()">{{ b.status }}</span></td>
+            <td>{{ b.createdAt | date:'short' }}</td>
+            <td>{{ b.expiresAt | date:'short' }}</td>
+            <td>
+                <button class="btn-danger-sm" *ngIf="b.status === 'Held' || b.status === 'Paid'"
+                    [disabled]="deletingId === b.bookingId" (click)="deleteBooking(b)">
+                    {{ deletingId === b.bookingId ? '...' : 'Delete' }}
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<a routerLink="/events/list">← Back to events</a>
+<div class="delete-error" *ngIf="deleteError">{{ deleteError }}</div>

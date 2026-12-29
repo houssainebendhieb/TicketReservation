@@ -17,4 +17,7 @@ export class EventService {
   getSeats(eventId: string): Observable<SeatResponse[]> {
     return this.http.get<SeatResponse[]>(`${this.apiUrl}/${eventId}/seats`);
   }
+  delete(eventId: string): Observable<void> {
+  return this.http.delete<void>(`${this.apiUrl}/${eventId}`);
+}
 }

@@ -9,7 +9,7 @@
         'available': seat.status === 'Available',
         'held': seat.status === 'Held',
         'booked': seat.status === 'Booked'
-      }" [disabled]="seat.status !== 'Available'" (click)="book(seat)">
+      }" [disabled]="seat.status == 'Available ' || isAdmin()  " (click)="book(seat)">
             {{ seat.seatNumber }}
             <small>{{ seat.status }}</small>
         </button>

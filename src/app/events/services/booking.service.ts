@@ -19,4 +19,7 @@ export class BookingService {
       { headers: new HttpHeaders({ 'Idempotency-Key': key }) }
     );
   }
+  delete(bookingId: string): Observable<void> {
+  return this.http.delete<void>(`${this.apiUrl}/${bookingId}`);
+}
 }

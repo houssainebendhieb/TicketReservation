@@ -7,6 +7,7 @@ import { AdminHomeComponent } from './admin-event/admin-event/admin-event.compon
 import { EventFormComponent } from './admin-event/event-form/event-form.component';
 import { SeatListComponent } from './client-event/seat-list/seat-list.component';
 import { EventListComponent } from './client-event/events/events.component';
+import { EventBookingsComponent } from './event-bookings/event-bookings.component';
 
 
 @NgModule({
@@ -14,7 +15,8 @@ import { EventListComponent } from './client-event/events/events.component';
     EventListComponent,
     EventFormComponent,
     SeatListComponent,
-    AdminHomeComponent
+    AdminHomeComponent,
+    EventBookingsComponent
   ],
   imports: [CommonModule, ReactiveFormsModule, RouterModule, EventsRoutingModule]
 })

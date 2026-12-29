@@ -24,7 +24,15 @@
                 <a class="btn-outline" [routerLink]="['/events', ev.id, 'seats']">
                     View seats →
                 </a>
+                <button *ngIf="isAdmin" class="btn-danger" [disabled]="deletingId === ev.id" (click)="deleteEvent(ev)">
+                    {{ deletingId === ev.id ? 'Deleting...' : 'Delete' }}
+                </button>
+                <a *ngIf="isAdmin" class="btn-outline" [routerLink]="['/events', ev.id, 'bookings']">
+                    View bookings
+                </a>
             </div>
+
+
         </article>
     </div>
 
