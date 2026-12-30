@@ -45,7 +45,7 @@ export class SeatListComponent implements OnInit {
     this.bookingError = '';
 
     // userId is taken from the JWT on the backend — pass a placeholder
-    this.bookingService.book(seat.id, 'current-user').subscribe({
+    this.bookingService.book(seat.id).subscribe({
       next: res => {
         this.bookingMessage = `Seat ${seat.seatNumber} booked! Status: ${res.status}`;
         this.loadSeats();           // refresh to show updated status

@@ -11,11 +11,11 @@ export class BookingService {
 
   constructor(private http: HttpClient) {}
 
-  book(seatId: string, userId: string): Observable<BookingResponse> {
+  book(seatId: string): Observable<BookingResponse> {
     const key = crypto.randomUUID();   // idempotency key per attempt
     return this.http.post<BookingResponse>(
       this.apiUrl,
-      { seatId, userId },
+      { seatId },
       { headers: new HttpHeaders({ 'Idempotency-Key': key }) }
     );
   }
